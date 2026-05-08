@@ -1,0 +1,51 @@
+# Secrets & local config
+admin/config.php
+admin/.default_pw_cache
+admin/.login-attempts.json
+admin/settings.json
+.env
+.env.*
+*.key
+*.pem
+
+# Local scratch
+tmp_*.txt
+_log-*.php
+_test-*.php
+
+# Production-mutable runtime data (production owns these)
+content/changelog.json
+content/contact-messages.json
+content/newsletter-subscribers.json
+content/loops-debug.log
+prayer/uploads/
+
+# macOS / editor cruft
+.DS_Store
+Thumbs.db
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+*~
+
+# Composer
+vendor/
+composer.lock
+*.log
+
+# Local Claude Code tooling
+.claude/
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Import script scratch
+scripts/wp-import-cache/
