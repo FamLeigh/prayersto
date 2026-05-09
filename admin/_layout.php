@@ -61,12 +61,9 @@ function admin_nav_icon(string $name): string {
   <div class="admin-nav-inner">
 
     <div class="admin-nav-brand">
-      <span class="admin-nav-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 3v26"/><path d="M9 9h14"/>
-        </svg>
-      </span>
-      <span class="admin-nav-brand-text">Prayers To</span>
+      <a href="/" target="_blank" class="admin-nav-brand-link" aria-label="Prayers To — view site">
+        <img src="/prayer/uploads/prayersto-logo-white-1.png" alt="Prayers To" class="admin-nav-brand-logo">
+      </a>
       <button type="button" class="admin-nav-toggle" id="admin-nav-toggle" aria-label="Collapse sidebar" title="Collapse sidebar">
         <?= admin_nav_icon('sidebar-toggle') ?>
       </button>

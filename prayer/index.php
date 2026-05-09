@@ -5,15 +5,41 @@ require __DIR__ . '/../includes/format.php';
 require __DIR__ . '/../includes/theme.php';
 $isAdmin = admin_is_logged_in();
 
-$posts = array_filter(pt_all_posts(), fn($p) => ($p['status'] ?? 'published') === 'published');
+$allPosts = array_filter(pt_all_posts(), fn($p) => ($p['status'] ?? 'published') === 'published');
 
 $filterTag = trim($_GET['tag'] ?? '');
 $filterCat = trim($_GET['category'] ?? '');
+
+// Build the category filter strip from real category counts.
+// Skip the catch-all "Prayer" category (it tags ~every post) and singletons —
+// those just add noise. Anything 2+ posts shows up as a chip.
+$catCounts = [];
+foreach ($allPosts as $p) {
+  foreach (($p['categories'] ?? []) as $c) {
+    if ($c === '' || strcasecmp($c, 'Prayer') === 0) continue;
+    $catCounts[$c] = ($catCounts[$c] ?? 0) + 1;
+  }
+}
+$catChips = array_filter($catCounts, fn($n) => $n >= 2);
+arsort($catChips);
+
+$posts = $allPosts;
+// Case-insensitive, slug-based match so /prayer/?tag=week-1 finds posts
+// tagged "week 1", "Week 1", or "WEEK 1" — and links pasted from the old
+// WordPress site (which used slugs in URLs) keep working.
 if ($filterTag !== '') {
-  $posts = array_filter($posts, fn($p) => !empty($p['tags']) && in_array($filterTag, $p['tags'], true));
+  $needle = pt_safe_slug($filterTag);
+  $posts = array_filter($posts, function ($p) use ($needle) {
+    foreach (($p['tags'] ?? []) as $t) if (pt_safe_slug($t) === $needle) return true;
+    return false;
+  });
 }
 if ($filterCat !== '') {
-  $posts = array_filter($posts, fn($p) => !empty($p['categories']) && in_array($filterCat, $p['categories'], true));
+  $needle = pt_safe_slug($filterCat);
+  $posts = array_filter($posts, function ($p) use ($needle) {
+    foreach (($p['categories'] ?? []) as $c) if (pt_safe_slug($c) === $needle) return true;
+    return false;
+  });
 }
 
 $pageTitle = $filterTag ? "Tagged: $filterTag" : ($filterCat ? "Category: $filterCat" : 'Book of Prayers');
@@ -53,8 +79,18 @@ $pageDesc  = 'Catholic prayers, novenas, and devotions — to Mother Mary, the H
 
 <section class="section section-light">
   <div class="container">
-    <div style="margin-bottom:1.5rem;">
-      <input type="search" id="prayer-search" placeholder="Search prayers…" style="width:100%;max-width:32rem;padding:0.7rem 1rem;font-size:1rem;border:1px solid var(--rule);border-radius:6px;background:#fff;">
+    <div class="prayer-filter-bar">
+      <div class="prayer-filter-chips" role="navigation" aria-label="Filter by category">
+        <a href="/prayer/" class="prayer-chip<?= $filterCat === '' && $filterTag === '' ? ' is-active' : '' ?>">
+          All <span class="prayer-chip-count"><?= count($allPosts) ?></span>
+        </a>
+        <?php foreach ($catChips as $cat => $n): ?>
+          <a href="/prayer/?category=<?= urlencode($cat) ?>" class="prayer-chip<?= $filterCat === $cat ? ' is-active' : '' ?>">
+            <?= htmlspecialchars($cat) ?> <span class="prayer-chip-count"><?= $n ?></span>
+          </a>
+        <?php endforeach; ?>
+      </div>
+      <input type="search" id="prayer-search" placeholder="Search prayers…" class="prayer-filter-search">
     </div>
 
     <?php if (!$posts): ?>

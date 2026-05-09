@@ -56,19 +56,12 @@ img { max-width: 100%; height: auto; display: block; }
   display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; padding: 0.9rem 1.25rem;
 }
-.site-brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
-.site-brand-mark {
-  width: 38px; height: 38px;
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 999px; background: var(--accent); color: #fff;
-  flex: 0 0 auto;
+.site-brand { display: inline-flex; align-items: center; text-decoration: none; }
+.site-brand-logo {
+  height: 56px; width: auto; display: block; max-width: 280px; object-fit: contain;
 }
-.site-brand-mark svg { width: 22px; height: 22px; }
-.site-brand-text strong {
-  font-family: var(--serif); font-weight: 700; font-size: 1.35rem; display: block; line-height: 1;
-}
-.site-brand-text small {
-  font-size: 0.78rem; color: var(--ink-soft); display: block; margin-top: 2px;
+@media (max-width: 540px) {
+  .site-brand-logo { height: 44px; max-width: 200px; }
 }
 
 .site-nav {
@@ -109,10 +102,57 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 4rem 1rem 3rem;
   border-bottom: 1px solid var(--rule);
 }
+
+/* Homepage variant — stained-glass Holy Spirit detail behind the
+   headline. Image is blurred + dimmed and a radial gradient fades
+   it into the parchment so type stays fully readable. */
+.hero--home {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5rem 1rem 4rem;
+}
+.hero--home::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url('/prayer/uploads/All_Saints_Catholic_Church_St._Peters_Missouri_-_stained_glass_sacristy_Holy_Spirit_detail.jpg');
+  background-size: cover;
+  background-position: center 30%;
+  opacity: 0.55;
+  filter: blur(1.5px) saturate(1.15);
+  transform: scale(1.06); /* hide blur edges */
+  z-index: -2;
+}
+.hero--home::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 55% at center, rgba(251,247,238,0.35) 0%, rgba(251,247,238,0.15) 45%, var(--paper) 95%),
+    linear-gradient(to bottom, rgba(251,247,238,0) 0%, rgba(251,247,238,0.4) 70%, var(--paper) 100%);
+  z-index: -1;
+}
+.hero--home .section-eyebrow { color: var(--accent); text-shadow: 0 1px 0 rgba(255,255,255,0.85); }
+.hero--home h1 { text-shadow: 0 2px 4px rgba(255,247,232,0.9), 0 1px 0 rgba(255,255,255,0.9); }
+.hero--home .lead {
+  color: var(--ink);
+  text-shadow:
+    0 0 14px rgba(251,247,238,0.95),
+    0 0  6px rgba(251,247,238,1),
+    0 1px 0 rgba(255,255,255,0.9);
+}
+.hero--home .lead a { color: var(--accent); }
 .hero h1 {
   margin-bottom: 0.7rem;
   font-style: italic;
   font-weight: 500;
+  white-space: nowrap;
+  font-size: clamp(1.6rem, 3.6vw, 2.7rem);
+}
+@media (max-width: 760px) {
+  .hero h1 {
+    white-space: normal;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
 }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero p.lead {
@@ -125,6 +165,166 @@ img { max-width: 100%; height: auto; display: block; }
   background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
   margin: 0.4rem auto 1.2rem;
 }
+
+/* ── Homepage search box (in hero) ────────────────────────── */
+.home-search {
+  position: relative;
+  display: flex; align-items: center; gap: 0.7rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  max-width: 36rem; margin: 0 auto;
+  box-shadow: 0 6px 24px -16px rgba(122, 31, 43, 0.35);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+.home-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 8px 30px -12px rgba(122, 31, 43, 0.45);
+}
+.home-search svg { width: 22px; height: 22px; color: var(--ink-soft); flex: 0 0 auto; }
+.home-search input {
+  flex: 1; border: 0; outline: 0; font: inherit;
+  font-size: 1rem; color: var(--ink);
+  background: transparent; padding: 0.2rem 0;
+}
+.home-search-results {
+  max-width: 36rem; margin: 0.6rem auto 0;
+  background: #fff; border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: 0 12px 40px -18px rgba(0,0,0,0.25);
+  text-align: left;
+  overflow: hidden;
+}
+.home-search-row {
+  display: block; padding: 0.7rem 1.1rem;
+  text-decoration: none; color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.home-search-row:last-child { border-bottom: 0; }
+.home-search-row:hover { background: #fcf8ee; }
+.home-search-row strong { display: block; font-family: var(--serif); font-size: 1.05rem; font-weight: 600; }
+.home-search-row small { display: block; color: var(--ink-soft); font-size: 0.85rem; margin-top: 0.2rem; }
+.home-search-row mark { background: rgba(180, 138, 60, 0.3); color: inherit; padding: 0 1px; border-radius: 2px; }
+.home-search-empty { padding: 0.9rem 1.1rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+/* ── About grid (under hero) ──────────────────────────────── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (max-width: 800px) {
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+.about-traditions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.tradition-card {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  padding: 1.1rem 1.2rem;
+  background: #fcf8ee;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  text-decoration: none; color: var(--ink);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.tradition-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-2);
+  background: #fff;
+}
+.tradition-icon {
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #fff; border-radius: 999px;
+  margin-bottom: 0.3rem;
+}
+.tradition-icon svg { width: 20px; height: 20px; }
+.tradition-card strong { font-family: var(--serif); font-size: 1.1rem; }
+.tradition-card small { color: var(--ink-soft); font-size: 0.85rem; }
+
+/* ── Featured book section ────────────────────────────────── */
+.book-feature {
+  background: linear-gradient(180deg, #fbf7ee 0%, #f5ebd5 100%);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.book-feature-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 60rem;
+}
+@media (max-width: 700px) {
+  .book-feature-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+}
+.book-feature-cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -20px rgba(0,0,0,0.35), 0 4px 12px -4px rgba(0,0,0,0.2);
+  transform: rotate(-2deg);
+  transition: transform 220ms ease;
+}
+.book-feature-cover:hover { transform: rotate(0deg) scale(1.02); }
+.book-feature-cover img { width: 100%; height: 100%; object-fit: cover; }
+.book-feature-body h2 em { color: var(--accent); font-style: normal; }
+
+/* ── Free Stuff grid ──────────────────────────────────────── */
+.free-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.free-card {
+  display: flex; flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none; color: var(--ink);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.free-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-2);
+  box-shadow: 0 18px 40px -22px rgba(122, 31, 43, 0.4);
+}
+.free-card-image {
+  aspect-ratio: 16 / 10;
+  background: #f3ead6;
+  overflow: hidden;
+}
+.free-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.free-card-body {
+  padding: 1.2rem 1.3rem 1.4rem;
+  display: flex; flex-direction: column; gap: 0.5rem; flex: 1;
+}
+.free-card-badge {
+  display: inline-block; align-self: flex-start;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+  font-weight: 700; color: var(--accent);
+  background: rgba(122, 31, 43, 0.08);
+  padding: 0.2rem 0.6rem; border-radius: 999px;
+}
+.free-card-body h3 {
+  font-family: var(--serif); font-size: 1.3rem; font-weight: 600;
+  margin: 0;
+}
+.free-card-body p {
+  margin: 0; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55;
+  flex: 1;
+}
+.free-card-cta {
+  font-weight: 600; color: var(--accent); font-size: 0.95rem;
+  margin-top: auto;
+}
+.free-card:hover .free-card-cta { color: var(--link-hover); }
 
 /* ── Sections ─────────────────────────────────────────────── */
 .section { padding: 3.5rem 0; }
@@ -174,6 +374,70 @@ img { max-width: 100%; height: auto; display: block; }
   border: 1px solid var(--rule);
 }
 
+/* ── Book of Prayers filter strip ─────────────────────────── */
+.prayer-filter-bar {
+  display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.prayer-filter-chips {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  flex: 1 1 auto;
+}
+.prayer-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.prayer-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.prayer-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.prayer-chip.is-active:hover { color: #fff; }
+.prayer-chip-count {
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.08);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+  min-width: 1.4rem;
+  text-align: center;
+}
+.prayer-chip.is-active .prayer-chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.prayer-filter-search {
+  flex: 0 0 auto;
+  width: 18rem; max-width: 100%;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: #fff;
+  font-family: inherit;
+  color: var(--ink);
+}
+.prayer-filter-search:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(122, 31, 43, 0.12);
+}
+@media (max-width: 720px) {
+  .prayer-filter-search { width: 100%; }
+}
+
 /* ── Article (single post) ─────────────────────────────────── */
 .article {
   max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 2.5rem;
@@ -220,6 +484,119 @@ img { max-width: 100%; height: auto; display: block; }
 .article-nav strong { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; }
 .article-nav-next { text-align: right; }
 @media (max-width: 600px) { .article-nav { grid-template-columns: 1fr; } }
+
+/* ── PDF cards (used on the printable-novenas page) ───────── */
+.pdf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.pdf-card {
+  display: flex; flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.pdf-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px -22px rgba(122,31,43,0.4);
+}
+.pdf-card-image {
+  aspect-ratio: 5 / 4;
+  background: #f3ead6;
+  overflow: hidden;
+}
+.pdf-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.pdf-card-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.pdf-card-badge {
+  align-self: flex-start;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+  font-weight: 700; color: var(--accent);
+  background: rgba(122,31,43,0.08);
+  padding: 0.2rem 0.6rem; border-radius: 999px;
+}
+.pdf-card-body h3 {
+  font-family: var(--serif); font-size: 1.25rem; font-weight: 600;
+  margin: 0;
+}
+.pdf-card-cta {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-weight: 600; color: var(--accent); font-size: 0.95rem;
+  margin-top: auto;
+}
+
+/* ── Auto-decorate any PDF link inside imported content so users
+   know it'll open / download a PDF, not just another page. ──── */
+.article-body a[href$=".pdf"]:not(.pdf-card),
+.page-body a[href$=".pdf"]:not(.pdf-card) {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: rgba(122,31,43,0.06);
+  border: 1px solid rgba(122,31,43,0.18);
+  padding: 0.18rem 0.6rem 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.article-body a[href$=".pdf"]:not(.pdf-card)::before,
+.page-body a[href$=".pdf"]:not(.pdf-card)::before {
+  content: "PDF";
+  font-size: 0.65rem; letter-spacing: 0.08em;
+  background: var(--accent); color: #fff;
+  padding: 0.1rem 0.4rem; border-radius: 3px;
+  font-weight: 700;
+}
+.article-body a[href$=".pdf"]:not(.pdf-card):hover,
+.page-body a[href$=".pdf"]:not(.pdf-card):hover {
+  background: rgba(122,31,43,0.12);
+  border-color: var(--accent);
+}
+
+/* ── Tame leftover WordPress plugin markup in imported HTML ──
+   Imported posts/pages carry inline SVGs from Font Awesome and the
+   "Stackable" block plugin (class prefix `ugb-`). Their stylesheets
+   don't load on this site, so the SVGs default to their viewBox size
+   and render gigantic. Constrain FA icons to icon-size, and hide the
+   purely decorative block-separator waves entirely. */
+.article-body svg.svg-inline--fa,
+.page-body svg.svg-inline--fa {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+.article-body svg[class^="ugb-separator"],
+.article-body svg[class*=" ugb-separator"],
+.page-body svg[class^="ugb-separator"],
+.page-body svg[class*=" ugb-separator"] {
+  display: none;
+}
+/* Stackable container blocks bake in their own dark backgrounds + bg
+   images via inline <style>. We strip <style> tags in pt_safe_html(),
+   but leftover class hooks still try to position content as overlays.
+   Reset the most common offenders. */
+.article-body .ugb-container,
+.article-body .ugb-container__wrapper,
+.article-body [class*="ugb-container"],
+.page-body .ugb-container,
+.page-body .ugb-container__wrapper,
+.page-body [class*="ugb-container"] {
+  background: none !important;
+  color: inherit !important;
+  padding: 0 !important;
+  margin: 1rem 0 !important;
+}
+.article-body [class*="has-very-light-gray-color"],
+.article-body [class*="has-text-color"][style*="color"],
+.page-body [class*="has-very-light-gray-color"],
+.page-body [class*="has-text-color"][style*="color"] {
+  color: inherit !important;
+}
 
 /* ── Page (static page) ────────────────────────────────────── */
 .page {
@@ -307,17 +684,16 @@ body.admin-shell.nav-collapsed { padding-left: var(--admin-nav-w-collapsed); }
 .admin-nav.collapsed { width: var(--admin-nav-w-collapsed); }
 .admin-nav-inner { display: flex; flex-direction: column; height: 100%; }
 .admin-nav-brand {
-  display: flex; align-items: center; gap: 0.6rem;
-  padding: 1rem 1.1rem; border-bottom: 1px solid #3d3025;
-  color: #fff; font-family: var(--serif); font-size: 1.15rem; font-weight: 600;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 1.1rem; border-bottom: 1px solid #3d3025;
 }
-.admin-nav-brand .admin-nav-mark {
-  width: 30px; height: 30px; border-radius: 999px;
-  background: var(--accent); color: #fff;
-  display: inline-flex; align-items: center; justify-content: center;
-  flex: 0 0 auto;
+.admin-nav-brand-link { display: inline-flex; align-items: center; flex: 1; min-width: 0; }
+.admin-nav-brand-logo {
+  height: 28px; width: auto; max-width: 100%; display: block;
+  filter: brightness(1.05);
 }
-.admin-nav.collapsed .admin-nav-brand-text { display: none; }
+.admin-nav.collapsed .admin-nav-brand-logo { display: none; }
+.admin-nav.collapsed .admin-nav-brand { justify-content: center; padding: 0.9rem 0; }
 .admin-nav-toggle {
   margin-left: auto; background: transparent; border: 0; color: #8a7a60;
   cursor: pointer; padding: 4px;

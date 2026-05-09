@@ -207,6 +207,11 @@ function write_post_json(array $wp, array $catsById, array $tagsById, bool $isPa
     if (isset($tagsById[$tid])) $tags[] = $tagsById[$tid];
   }
 
+  // Convert any absolute old-site URLs to relative new-site paths so
+  // imported content links into the rebuilt site, not back to WordPress.
+  $excerpt     = rewrite_internal_urls($excerpt);
+  $contentHtml = rewrite_internal_urls($contentHtml);
+
   $row = [
     'slug'            => $slug,
     'title'           => $title,
@@ -235,6 +240,25 @@ function write_post_json(array $wp, array $catsById, array $tagsById, bool $isPa
   if (!$dryrun) {
     file_put_contents($out, json_encode($row, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
   }
+}
+
+/** Convert prayersto.com absolute URLs to relative new-site paths.
+ *  Mirrors scripts/rewrite-internal-links.php so re-imports stay clean. */
+function rewrite_internal_urls(string $haystack): string {
+  return preg_replace_callback(
+    '#https?://(?:www\.)?prayersto\.com(/[^\s\'"<>)]*)?#i',
+    function ($m): string {
+      $path = $m[1] ?? '/';
+      if (preg_match('#^/wp-content/uploads/#', $path)) return $m[0];
+      if (preg_match('#^/tag/([^/]+)/?$#', $path, $t))      return '/prayer/?tag='      . urlencode($t[1]);
+      if (preg_match('#^/category/([^/]+)/?$#', $path, $t)) return '/prayer/?category=' . urlencode($t[1]);
+      if (preg_match('#^/author/[^/]+/?$#', $path))         return '/about-kevin-leigh/';
+      if (preg_match('#^/\d{4}(/\d{1,2}){0,2}/?$#', $path)) return '/';
+      if (preg_match('#^/wp-(json|admin|login|content|includes)#i', $path)) return $m[0];
+      return $path === '' ? '/' : $path;
+    },
+    $haystack
+  );
 }
 
 function detect_base_from_link(array $wp): string {

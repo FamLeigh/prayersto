@@ -60,7 +60,9 @@ if (admin_is_logged_in()) { header('Location: dashboard.php'); exit; }
 <body class="login-body">
 
 <div class="login-card">
-  <h1>Prayers To</h1>
+  <a href="/" style="display:block;text-align:center;margin-bottom:1.2rem;">
+    <img src="/prayer/uploads/prayersto-logo.png" alt="Prayers To" style="max-width:240px;height:auto;display:inline-block;">
+  </a>
   <p class="login-sub">Admin sign-in</p>
 
   <?php if ($error): ?>
